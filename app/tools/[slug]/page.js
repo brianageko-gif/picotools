@@ -1,28 +1,93 @@
+import SalaryTaxCalculator from "@/components/tools/SalaryTaxCalculator";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { tools } from "@/data/tools";
 import FormPhotoResizer from "@/components/tools/FormPhotoResizer";
 import JsonFormatter from "@/components/tools/JsonFormatter";
+import WordCounter from "@/components/tools/WordCounter";
+import Base64UrlTool from "@/components/tools/Base64UrlTool";
+import PercentageCalculator from "@/components/tools/PercentageCalculator";
+import PasswordGenerator from "@/components/tools/PasswordGenerator";
+import UnitConverter from "@/components/tools/UnitConverter";
+import PdfCompressor from "@/components/tools/PdfCompressor";
 
+import MergePdf from "@/components/tools/MergePdf";
+import SplitPdf from "@/components/tools/SplitPdf";
+import PdfToJpg from "@/components/tools/PdfToJpg";
+import JpgToPdf from "@/components/tools/JpgToPdf";
+import RotatePdf from "@/components/tools/RotatePdf";
+import DeletePdfPages from "@/components/tools/DeletePdfPages";
+import AddPageNumbers from "@/components/tools/AddPageNumbers";
+import WatermarkPdf from "@/components/tools/WatermarkPdf";
+import ReorderPdfPages from "@/components/tools/ReorderPdfPages";
+import ExtractPdfText from "@/components/tools/ExtractPdfText";
+import CropPdfMargins from "@/components/tools/CropPdfMargins";
+import EditPdfMetadata from "@/components/tools/EditPdfMetadata";
+import InvoiceQuoteMaker from "@/components/tools/InvoiceQuoteMaker";
+import ReceiptVoucherMaker from "@/components/tools/ReceiptVoucherMaker";
+import OpeningHoursMaker from "@/components/tools/OpeningHoursMaker";
+import QrCodeMaker from "@/components/tools/QrCodeMaker";
+import PriceTagMaker from "@/components/tools/PriceTagMaker";
+import PaymentPosterMaker from "@/components/tools/PaymentPosterMaker";
 const COMPONENT_MAP = {
+  "invoice-quote-maker": InvoiceQuoteMaker,
+  "receipt-voucher-maker": ReceiptVoucherMaker,
+  "opening-hours-sign": OpeningHoursMaker,
+  "qr-code-maker": QrCodeMaker,
+  "price-tag-maker": PriceTagMaker,
+  "mpesa-payment-poster": PaymentPosterMaker,
+  "edit-pdf-metadata": EditPdfMetadata,
+  "crop-pdf-margins": CropPdfMargins,
+  "extract-pdf-text": ExtractPdfText,
+  "reorder-pdf-pages": ReorderPdfPages,
+  "watermark-pdf": WatermarkPdf,
+  "add-page-numbers": AddPageNumbers,
+  "delete-pdf-pages": DeletePdfPages,
+  "rotate-pdf": RotatePdf,
+  "jpg-to-pdf": JpgToPdf,
+  "pdf-to-jpg": PdfToJpg,
+  "split-pdf": SplitPdf,
+  "merge-pdf": MergePdf,
+  "kenya-paye-calculator": SalaryTaxCalculator,
+  "uk-take-home-pay-calculator": SalaryTaxCalculator,
+  "australia-take-home-pay-calculator": SalaryTaxCalculator,
   "form-photo-resizer": FormPhotoResizer,
   "json-formatter": JsonFormatter,
+  "word-counter": WordCounter,
+  "url-base64-encoder": Base64UrlTool,
+  "percentage-calculator": PercentageCalculator,
+  "password-generator": PasswordGenerator,
+  "unit-converter": UnitConverter,
+  "pdf-compressor": PdfCompressor,
 };
 
 export function generateStaticParams() {
-  return tools.map((tool) => ({ slug: tool.slug }));
+  return (tools || [])
+    .filter((tool) => tool && typeof tool.slug === "string" && tool.slug.trim().length > 0)
+    .map((tool) => ({ slug: tool.slug.trim() }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const tool = tools.find((item) => item.slug === slug);
+  const tool = (tools || []).find((item) => item && item.slug === slug);
   if (!tool) {
-    return { title: "Tool Not Found" };
+    return {
+      title: "Tool Not Found",
+      robots: { index: false, follow: false },
+    };
   }
+  const cleanSlug = tool.slug.trim();
   return {
-    title: `${tool.name} (${tool.shortName})`,
+    title: `${tool.name} — Pickotools`,
     description: tool.summary,
+    alternates: {
+      canonical: `/tools/${cleanSlug}`,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
   };
 }
 
@@ -35,18 +100,18 @@ export default async function ToolPage({ params }) {
     notFound();
   }
 
-  const otherTools = tools.filter((item) => item.slug !== tool.slug);
+  const otherTools = tools.filter((item) => item.slug !== tool.slug && !item.hideFromStore);
 
   return (
     <>
       <div className="border-b border-slate-200/80 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 text-xs">
           <Link
-            href="/"
+            href="/store"
             className="inline-flex items-center gap-1.5 font-medium text-slate-600 transition hover:text-indigo-600"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Picotools Store</span>
+            <span>Back to Pickotools Store</span>
           </Link>
           <span className="font-medium text-slate-400">
             {tool.category || "Browser Utility"}
@@ -60,7 +125,7 @@ export default async function ToolPage({ params }) {
         <div className="mx-auto max-w-4xl space-y-8">
           <div>
             <h2 className="mb-2 text-lg font-bold text-slate-950">
-              How to Use {tool.shortName}
+              How to Use {tool.name}
             </h2>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-slate-600">
               {(tool.steps || []).map((step, idx) => (
@@ -104,7 +169,7 @@ export default async function ToolPage({ params }) {
                   >
                     <div>
                       <div className="text-sm font-semibold text-slate-950">
-                        {other.shortName || other.name}
+                        {other.name}
                       </div>
                       <div className="mt-0.5 text-xs text-slate-600">
                         {other.summary}
@@ -123,11 +188,11 @@ export default async function ToolPage({ params }) {
                 Want to see every available utility?
               </div>
               <div className="mt-0.5 text-xs text-slate-600">
-                Return to the Picotools store or search directly for a task.
+                Return to the Pickotools store or search directly for a task.
               </div>
             </div>
             <Link
-              href="/"
+              href="/store"
               className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-600"
             >
               <span>Browse Store</span>
@@ -136,7 +201,7 @@ export default async function ToolPage({ params }) {
           </div>
 
           <div className="text-xs text-slate-400">
-            Last verified: {tool.lastVerified || "Dec 2026"} • Picotools
+            Last verified: {tool.lastVerified || "Dec 2026"} • Pickotools
           </div>
         </div>
       </section>
