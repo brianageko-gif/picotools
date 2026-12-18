@@ -1,0 +1,440 @@
+'use client';
+
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+
+let pdfjsPromise = null;
+
+async function getPdfJs() {
+  if (typeof window === 'undefined') {
+    throw new Error('PDF text extraction is only available in the browser.');
+  }
+  if (!pdfjsPromise) {
+    pdfjsPromise = import('pdfjs-dist/webpack.mjs').then((mod) => {
+      const pdfjs = mod?.default || mod;
+      if (pdfjs?.GlobalWorkerOptions) {
+        pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      }
+      return pdfjs;
+    });
+  }
+  return pdfjsPromise;
+}
+
+function formatBytes(bytes) {
+  if (typeof bytes !== 'number' || Number.isNaN(bytes) || bytes < 0) return '0 B';
+  if (bytes < 1024) return `${bytes} B`;
+  const kb = bytes / 1024;
+  if (kb < 1024) return `${kb.toFixed(1)} KB`;
+  const mb = kb / 1024;
+  return `${mb.toFixed(2)} MB`;
+}
+
+function sanitizeTxtName(raw, fallback = 'extracted-text') {
+  const cleaned = (raw || fallback)
+    .trim()
+    .replace(/\.(pdf|txt)$/i, '')
+    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `${cleaned || fallback}.txt`;
+}
+
+function Spinner({ className = 'h-4 w-4' }) {
+  return (
+    <svg
+      className={`animate-spin ${className}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle
+        className="opacity-25"
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        strokeWidth="4"
+      />
+      <path
+        className="opacity-75"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+      />
+    </svg>
+  );
+}
+
+function itemsToPageText(items) {
+  const lines = [];
+  let currentLine = '';
+  let lastY = null;
+
+  for (const item of items || []) {
+    if (!item || typeof item.str !== 'string') continue;
+    const y = Array.isArray(item.transform) ? item.transform[5] : null;
+    if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) {
+      lines.push(currentLine.trimEnd());
+      currentLine = item.str;
+    } else {
+      if (currentLine && !currentLine.endsWith(' ') && !item.str.startsWith(' ') && item.str) {
+        currentLine += ' ';
+      }
+      currentLine += item.str;
+    }
+    if (y !== null) lastY = y;
+  }
+
+  if (currentLine.trimEnd()) {
+    lines.push(currentLine.trimEnd());
+  }
+
+  return lines.join('\n').trim();
+}
+
+export default function ExtractPdfText() {
+  const fileInputRef = useRef(null);
+  const activeUrlRef = useRef(null);
+
+  const [fileInfo, setFileInfo] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isInspecting, setIsInspecting] = useState(false);
+  const [isExtracting, setIsExtracting] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const [includeHeaders, setIncludeHeaders] = useState(true);
+  const [outputName, setOutputName] = useState('extracted-text');
+  const [pagesText, setPagesText] = useState([]);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+
+  const revokeResultUrl = useCallback(() => {
+    if (activeUrlRef.current) {
+      URL.revokeObjectURL(activeUrlRef.current);
+      activeUrlRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      revokeResultUrl();
+    };
+  }, [revokeResultUrl]);
+
+  const handleSelectFile = useCallback(
+    async (file) => {
+      if (!file) return;
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (!isPdf) {
+        setError('Please select a valid PDF file (.pdf).');
+        return;
+      }
+
+      setError('');
+      setCopied(false);
+      setPagesText([]);
+      revokeResultUrl();
+      setResult(null);
+      setIsInspecting(true);
+
+      let loadingTask = null;
+      try {
+        const buffer = await file.arrayBuffer();
+        const pdfjs = await getPdfJs();
+        loadingTask = pdfjs.getDocument({ data: buffer.slice(0) });
+        const doc = await loadingTask.promise;
+        const base = sanitizeTxtName(file.name, 'document').replace(/\.txt$/i, '');
+        setFileInfo({
+          name: file.name,
+          size: file.size,
+          pageCount: doc.numPages,
+          buffer,
+        });
+        setOutputName(`${base}-text`);
+      } catch (err) {
+        setError(err?.message || 'Unable to inspect this PDF.');
+      } finally {
+        await loadingTask?.destroy?.().catch(() => {});
+        setIsInspecting(false);
+      }
+    },
+    [revokeResultUrl]
+  );
+
+  const buildCombinedText = useCallback((pages, withHeaders) => {
+    if (!pages.length) return '';
+    if (!withHeaders) {
+      return pages.map((p) => p.text).filter(Boolean).join('\n\n');
+    }
+    return pages
+      .map((p) => `--- Page ${p.pageNumber} ---\n${p.text || '[No selectable text on this page]'}`)
+      .join('\n\n');
+  }, []);
+
+  const handleExtract = async () => {
+    if (!fileInfo?.buffer) {
+      setError('Select a PDF file first.');
+      return;
+    }
+
+    setError('');
+    setCopied(false);
+    setIsExtracting(true);
+    revokeResultUrl();
+    setResult(null);
+
+    let loadingTask = null;
+    try {
+      const pdfjs = await getPdfJs();
+      loadingTask = pdfjs.getDocument({ data: fileInfo.buffer.slice(0) });
+      const doc = await loadingTask.promise;
+      const extracted = [];
+
+      for (let pageNum = 1; pageNum <= doc.numPages; pageNum += 1) {
+        const page = await doc.getPage(pageNum);
+        const content = await page.getTextContent();
+        const text = itemsToPageText(content?.items);
+        extracted.push({ pageNumber: pageNum, text });
+        page.cleanup?.();
+      }
+
+      const combined = buildCombinedText(extracted, includeHeaders);
+      const blob = new Blob([combined], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const dataUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(combined)}`;
+      activeUrlRef.current = url;
+
+      setPagesText(extracted);
+      setResult({
+        url,
+        dataUrl,
+        filename: sanitizeTxtName(outputName),
+        size: blob.size,
+        text: combined,
+        charCount: combined.length,
+        wordCount: combined.trim() ? combined.trim().split(/\s+/).length : 0,
+      });
+    } catch (err) {
+      setError(err?.message || 'Failed to extract text from PDF.');
+    } finally {
+      await loadingTask?.destroy?.().catch(() => {});
+      setIsExtracting(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!pagesText.length) return;
+    revokeResultUrl();
+    const combined = buildCombinedText(pagesText, includeHeaders);
+    const blob = new Blob([combined], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const dataUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(combined)}`;
+    activeUrlRef.current = url;
+    setResult((prev) =>
+      prev
+        ? {
+            ...prev,
+            url,
+            dataUrl,
+            size: blob.size,
+            text: combined,
+            charCount: combined.length,
+            wordCount: combined.trim() ? combined.trim().split(/\s+/).length : 0,
+          }
+        : null
+    );
+  }, [includeHeaders, pagesText, buildCombinedText, revokeResultUrl]);
+
+  const handleCopy = async () => {
+    if (!result?.text) return;
+    try {
+      await navigator.clipboard.writeText(result.text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setError('Clipboard copy was blocked by the browser.');
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700"
+        >
+          <span>&larr;</span> Back to Store
+        </Link>
+        <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">
+          PDF Tools
+        </span>
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            100% Browser-Based &middot; Files Never Leave Your Device
+          </span>
+          {fileInfo && (
+            <button
+              type="button"
+              onClick={() => {
+                revokeResultUrl();
+                setResult(null);
+                setPagesText([]);
+                setFileInfo(null);
+                setError('');
+              }}
+              className="text-xs font-medium text-slate-500 hover:text-rose-600"
+            >
+              Choose another PDF
+            </button>
+          )}
+        </div>
+
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragging(false);
+            const dropped = e.dataTransfer?.files?.[0];
+            if (dropped) handleSelectFile(dropped);
+          }}
+          onClick={() => fileInputRef.current?.click()}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              fileInputRef.current?.click();
+            }
+          }}
+          className={`cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition ${
+            isDragging
+              ? 'border-blue-500 bg-blue-50/70'
+              : 'border-slate-300 bg-slate-50/60 hover:border-blue-400 hover:bg-slate-50'
+          }`}
+        >
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/pdf,.pdf"
+            className="hidden"
+            onChange={(e) => {
+              const picked = e.target.files?.[0];
+              if (picked) handleSelectFile(picked);
+              e.target.value = '';
+            }}
+          />
+          <div className="mx-auto mb-2 inline-flex rounded-lg bg-blue-600 px-3 py-1 text-xs font-bold tracking-wide text-white">
+            PDF &rarr; TXT
+          </div>
+          <p className="text-sm font-semibold text-slate-800">
+            {isInspecting
+              ? 'Inspecting PDF...'
+              : fileInfo
+              ? `${fileInfo.name} (${fileInfo.pageCount} pages · ${formatBytes(fileInfo.size)})`
+              : 'Drop a PDF here, or click to browse'}
+          </p>
+          <p className="mt-1 text-xs text-slate-500">
+            Extract selectable text from PDF pages locally in your browser.
+          </p>
+        </div>
+
+        {fileInfo && (
+          <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeHeaders}
+                  onChange={(e) => setIncludeHeaders(e.target.checked)}
+                  className="h-4 w-4 rounded border-slate-300 accent-blue-600"
+                />
+                Include page dividers (--- Page 1 ---)
+              </label>
+
+              <label className="block text-xs font-medium text-slate-700">
+                Output filename
+                <div className="mt-1 flex items-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm">
+                  <input
+                    type="text"
+                    value={outputName}
+                    onChange={(e) => setOutputName(e.target.value)}
+                    className="w-40 bg-transparent text-slate-900 focus:outline-none"
+                    placeholder="extracted-text"
+                  />
+                  <span className="text-slate-400 text-xs">.txt</span>
+                </div>
+              </label>
+
+              <button
+                type="button"
+                disabled={isExtracting || isInspecting}
+                onClick={handleExtract}
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              >
+                {isExtracting && <Spinner className="h-4 w-4 text-white" />}
+                {isExtracting ? 'Extracting Text...' : 'Extract Text Now'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {error && (
+          <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            {error}
+          </div>
+        )}
+
+        {result && (
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold text-emerald-950">
+                  Extracted {result.wordCount} words ({result.charCount} characters)
+                </p>
+                <p className="text-xs text-emerald-800">
+                  File: {result.filename} &middot; {formatBytes(result.size)}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center rounded-lg border border-emerald-300 bg-white px-3 py-2 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100/60"
+                >
+                  {copied ? 'Copied!' : 'Copy Text'}
+                </button>
+                <a
+                  href={result.dataUrl}
+                  download={result.filename}
+                  onClick={() => {
+                    setIsDownloading(true);
+                    setTimeout(() => setIsDownloading(false), 600);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700"
+                >
+                  {isDownloading && <Spinner className="h-4 w-4 text-white" />}
+                  {isDownloading ? 'Downloading...' : 'Download .TXT'}
+                </a>
+              </div>
+            </div>
+
+            <textarea
+              readOnly
+              rows={10}
+              value={result.text || '[No selectable text found in this PDF.]'}
+              className="w-full rounded-lg border border-emerald-200 bg-white p-3 font-mono text-xs text-slate-800 focus:outline-none"
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

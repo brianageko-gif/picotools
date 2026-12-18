@@ -7,7 +7,7 @@ export default function TrustPageShell({ title, updated = "December 2026", child
         <header className="border-b border-stone-200 bg-white">
           <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
             <Link href="/" className="text-base font-bold tracking-tight text-stone-950">
-              Picotools
+              Pickotools
             </Link>
             <nav className="flex items-center gap-4 text-xs sm:text-sm text-stone-600">
               <Link href="/about" className="hover:text-stone-950">About</Link>
@@ -28,7 +28,7 @@ export default function TrustPageShell({ title, updated = "December 2026", child
       </div>
 
       <footer className="border-t border-stone-200 bg-white px-4 py-6 text-center text-xs text-stone-500">
-        Picotools • Browser-based utilities
+        Pickotools • Browser-based utilities
       </footer>
     </div>
   );

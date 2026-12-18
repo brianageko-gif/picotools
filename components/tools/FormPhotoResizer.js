@@ -2,7 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Download, Upload, CheckCircle2, AlertCircle } from "lucide-react";
+import {
+  Download,
+  Upload,
+  CheckCircle2,
+  AlertCircle,
+  SlidersHorizontal,
+  Image as ImageIcon,
+} from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 function loadImageFromFile(file) {
@@ -60,8 +67,16 @@ async function compressToTargetKB(img, config) {
   const targetBytes = Math.max(5, Number(config.targetKB) || 100) * 1024;
   const format = config.format || "image/jpeg";
 
-  let currentMaxW = config.width ? Number(config.width) : config.maxWidth ? Number(config.maxWidth) : null;
-  let currentMaxH = config.height ? Number(config.height) : config.maxHeight ? Number(config.maxHeight) : null;
+  let currentMaxW = config.width
+    ? Number(config.width)
+    : config.maxWidth
+    ? Number(config.maxWidth)
+    : null;
+  let currentMaxH = config.height
+    ? Number(config.height)
+    : config.maxHeight
+    ? Number(config.maxHeight)
+    : null;
   const exactDims = Boolean(config.width && config.height);
 
   let bestBlob = null;
@@ -126,14 +141,23 @@ async function compressToTargetKB(img, config) {
 
 export default function FormPhotoResizer({ tool }) {
   const presets = tool.presets || [];
-  const defaultPreset = presets.find((p) => p.id === "under-100kb") || presets[0];
+  const defaultPreset =
+    presets.find((p) => p.id === "under-100kb") || presets[0];
 
-  const [selectedPresetId, setSelectedPresetId] = useState(defaultPreset?.id || "custom");
+  const [selectedPresetId, setSelectedPresetId] = useState(
+    defaultPreset?.id || "custom"
+  );
   const [targetKB, setTargetKB] = useState(defaultPreset?.targetKB || 100);
-  const [exactWidth, setExactWidth] = useState(defaultPreset?.width ? String(defaultPreset.width) : "");
-  const [exactHeight, setExactHeight] = useState(defaultPreset?.height ? String(defaultPreset.height) : "");
+  const [exactWidth, setExactWidth] = useState(
+    defaultPreset?.width ? String(defaultPreset.width) : ""
+  );
+  const [exactHeight, setExactHeight] = useState(
+    defaultPreset?.height ? String(defaultPreset.height) : ""
+  );
   const [maxDimension, setMaxDimension] = useState(
-    !defaultPreset?.width && defaultPreset?.maxWidth ? String(defaultPreset.maxWidth) : "1200"
+    !defaultPreset?.width && defaultPreset?.maxWidth
+      ? String(defaultPreset.maxWidth)
+      : "1200"
   );
   const [format, setFormat] = useState(defaultPreset?.format || "image/jpeg");
 
@@ -261,207 +285,257 @@ export default function FormPhotoResizer({ tool }) {
 
   const activePreset = presets.find((p) => p.id === selectedPresetId);
   const ext = format === "image/png" ? "png" : "jpg";
-  const baseName = sourceFile ? sourceFile.name.replace(/\.[^.]+$/, "") : "resized-photo";
+  const baseName = sourceFile
+    ? sourceFile.name.replace(/\.[^.]+$/, "")
+    : "resized-photo";
 
   return (
-    <div className={`min-h-screen ${tool.theme.pageBg}`}>
-      <header className="border-b border-stone-200 bg-white">
-        <div className="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${tool.theme.badgeClass}`}>
-              {tool.shortName}
-            </span>
-            <span className="text-xs text-stone-500">by Picotools</span>
-          </div>
-          <Link
-            href="/"
-            className="text-xs font-medium text-stone-600 hover:text-stone-950"
-          >
-            All Tools →
-          </Link>
-        </div>
-      </header>
-
-      <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            {tool.name}
-          </h1>
-          <p className="text-sm sm:text-base text-stone-600 mt-1.5">
-            {tool.summary}
-          </p>
-        </div>
-
-        <div className="mb-5">
-          <div className="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">
-            Quick Presets
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {presets.map((preset) => {
-              const active = selectedPresetId === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => handlePresetSelect(preset)}
-                  className={`px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium transition ${
-                    active ? tool.theme.pillActive : tool.theme.pillIdle
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
-          {activePreset?.note && (
-            <p className="text-xs text-stone-500 mt-2">
-              {activePreset.note}{" "}
-              <span className="text-stone-400">• Checked {activePreset.lastVerified}</span>
-            </p>
-          )}
-        </div>
-
-        <div className={`p-4 sm:p-5 rounded-xl border mb-6 ${tool.theme.cardBg}`}>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+    <main className="min-h-[calc(100vh-220px)] bg-slate-50 px-4 py-10 text-slate-900">
+      <div className="mx-auto max-w-5xl">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+          {/* Top Bar */}
+          <div className="flex flex-col justify-between gap-4 border-b border-slate-200 px-6 py-5 sm:flex-row sm:items-center sm:px-8">
             <div>
-              <label className="block text-xs font-medium text-stone-600 mb-1">
-                Target Size (KB)
-              </label>
-              <input
-                type="number"
-                min="5"
-                max="5000"
-                value={targetKB}
-                onChange={(e) => {
-                  setSelectedPresetId("custom");
-                  setTargetKB(e.target.value);
-                }}
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white"
-              />
+              <div className="flex items-center gap-2 text-xs font-semibold text-indigo-700">
+                <ImageIcon className="h-3.5 w-3.5" />
+                <span>{tool?.category || "Image & Forms"}</span>
+              </div>
+              <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+                {tool?.name || "Photo & Signature Resizer"}
+              </h1>
+              <p className="mt-1 text-sm text-slate-600">{tool?.summary}</p>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-stone-600 mb-1">
-                Exact Width (px)
-              </label>
-              <input
-                type="number"
-                min="1"
-                placeholder="Auto"
-                value={exactWidth}
-                onChange={(e) => {
-                  setSelectedPresetId("custom");
-                  setExactWidth(e.target.value);
-                }}
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-stone-600 mb-1">
-                Exact Height (px)
-              </label>
-              <input
-                type="number"
-                min="1"
-                placeholder="Auto"
-                value={exactHeight}
-                onChange={(e) => {
-                  setSelectedPresetId("custom");
-                  setExactHeight(e.target.value);
-                }}
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-stone-600 mb-1">
-                Output Format
-              </label>
-              <select
-                value={format}
-                onChange={(e) => {
-                  setSelectedPresetId("custom");
-                  setFormat(e.target.value);
-                }}
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white"
-              >
-                <option value="image/jpeg">JPG (.jpg)</option>
-                <option value="image/png">PNG (.png)</option>
-              </select>
-            </div>
+            <Link
+              href="/"
+              className="self-start rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-400 hover:text-indigo-700 sm:self-center"
+            >
+              All Tools
+            </Link>
           </div>
 
-          <div className="mt-4 pt-4 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <label className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm cursor-pointer transition ${tool.theme.primaryBtn}`}>
-              <Upload className="w-4 h-4" />
-              <span>{sourceFile ? "Choose Another Photo" : "Select Photo or Signature"}</span>
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={handleFilePick}
-                className="hidden"
-              />
-            </label>
-
-            {sourceFile && (
-              <button
-                type="button"
-                onClick={() => runProcessing(sourceFile)}
-                disabled={busy}
-                className="px-4 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
-              >
-                {busy ? "Processing..." : "Re-apply Settings"}
-              </button>
+          {/* Preset Strip */}
+          <div className="border-b border-slate-200 bg-slate-50/80 px-6 py-3.5 sm:px-8">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Presets:
+              </span>
+              {presets.map((preset) => {
+                const active = selectedPresetId === preset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => handlePresetSelect(preset)}
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                      active
+                        ? "border-indigo-600 bg-indigo-600 text-white"
+                        : "border-slate-300 bg-white text-slate-700 hover:border-indigo-400 hover:text-indigo-700"
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+            {activePreset?.note && (
+              <p className="mt-2 text-xs text-slate-500">
+                {activePreset.note}{" "}
+                <span className="text-slate-400">
+                  • Verified {activePreset.lastVerified}
+                </span>
+              </p>
             )}
           </div>
-        </div>
 
-        {errorMsg && (
-          <div className="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            <span>{errorMsg}</span>
-          </div>
-        )}
-
-        {statusMsg && (
-          <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
-            {statusMsg}
-          </div>
-        )}
-
-        {resultUrl && resultMeta && (
-          <div className={`p-5 rounded-xl border ${tool.theme.cardBg} flex flex-col sm:flex-row sm:items-center justify-between gap-4`}>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm font-semibold text-stone-900">
-                <CheckCircle2 className={`w-4 h-4 ${tool.theme.accentText}`} />
-                <span>Ready: {resultMeta.outKB} KB</span>
-                <span className="text-xs font-normal text-stone-500">
-                  (was {resultMeta.inKB} KB)
-                </span>
+          {/* Split Workbench */}
+          <div className="grid gap-0 lg:grid-cols-12">
+            {/* Left Controls */}
+            <div className="space-y-5 p-6 sm:p-8 lg:col-span-6 lg:border-r lg:border-slate-200">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>Size &amp; Dimension Rules</span>
               </div>
-              <div className="text-xs text-stone-600">
-                Dimensions: {resultMeta.width} × {resultMeta.height} px • Format: {ext.toUpperCase()}
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Target Size (KB)
+                  </label>
+                  <input
+                    type="number"
+                    min="5"
+                    max="5000"
+                    value={targetKB}
+                    onChange={(e) => {
+                      setSelectedPresetId("custom");
+                      setTargetKB(e.target.value);
+                    }}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Output Format
+                  </label>
+                  <select
+                    value={format}
+                    onChange={(e) => {
+                      setSelectedPresetId("custom");
+                      setFormat(e.target.value);
+                    }}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none"
+                  >
+                    <option value="image/jpeg">JPG (.jpg)</option>
+                    <option value="image/png">PNG (.png)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Exact Width (px)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    placeholder="Auto"
+                    value={exactWidth}
+                    onChange={(e) => {
+                      setSelectedPresetId("custom");
+                      setExactWidth(e.target.value);
+                    }}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Exact Height (px)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    placeholder="Auto"
+                    value={exactHeight}
+                    onChange={(e) => {
+                      setSelectedPresetId("custom");
+                      setExactHeight(e.target.value);
+                    }}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+                  />
+                </div>
               </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-indigo-500">
+                  <Upload className="h-4 w-4" />
+                  <span>
+                    {sourceFile
+                      ? "Choose Another Photo"
+                      : "Select Photo or Signature"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handleFilePick}
+                    className="hidden"
+                  />
+                </label>
+
+                {sourceFile && (
+                  <button
+                    type="button"
+                    onClick={() => runProcessing(sourceFile)}
+                    disabled={busy}
+                    className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                  >
+                    {busy ? "Processing..." : "Re-apply Settings"}
+                  </button>
+                )}
+              </div>
+
+              {errorMsg && (
+                <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
+
+              {statusMsg && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
+                  {statusMsg}
+                </div>
+              )}
             </div>
 
-            <a
-              href={resultUrl}
-              download={`${baseName}-${Math.round(Number(resultMeta.outKB))}kb.${ext}`}
-              onClick={() =>
-                trackEvent("tool_result_exported", {
-                  tool_slug: tool.slug,
-                  preset_id: selectedPresetId,
-                })
-              }
-              className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition ${tool.theme.primaryBtn}`}
-            >
-              <Download className="w-4 h-4" />
-              <span>Download {ext.toUpperCase()}</span>
-            </a>
+            {/* Right Output & Preview */}
+            <div className="flex flex-col justify-between bg-slate-50/60 p-6 sm:p-8 lg:col-span-6">
+              {resultUrl && resultMeta ? (
+                <div className="space-y-4">
+                  <div className="rounded-2xl bg-slate-950 p-5 text-white">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                        <CheckCircle2 className="h-4 w-4" />
+                        <span>Output Ready ({ext.toUpperCase()})</span>
+                      </span>
+                      <span className="font-mono text-xs text-slate-400">
+                        was {resultMeta.inKB} KB
+                      </span>
+                    </div>
+
+                    <div className="mt-2 font-mono text-2xl font-bold text-white">
+                      {resultMeta.outKB} KB
+                    </div>
+                    <div className="mt-1 font-mono text-xs text-slate-300">
+                      {resultMeta.width} × {resultMeta.height} px
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
+                    <img
+                      src={resultUrl}
+                      alt="Resized output preview"
+                      className="max-h-48 w-auto rounded object-contain"
+                    />
+                  </div>
+
+                  <a
+                    href={resultUrl}
+                    download={`${baseName}-${Math.round(
+                      Number(resultMeta.outKB)
+                    )}kb.${ext}`}
+                    onClick={() =>
+                      trackEvent("tool_result_exported", {
+                        tool_slug: tool.slug,
+                        preset_id: selectedPresetId,
+                      })
+                    }
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Download {ext.toUpperCase()}</span>
+                  </a>
+                </div>
+              ) : (
+                <div className="flex h-full min-h-[240px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center">
+                  <ImageIcon className="h-7 w-7 text-slate-400" />
+                  <div className="mt-2 text-sm font-semibold text-slate-800">
+                    No image selected yet
+                  </div>
+                  <p className="mt-1 max-w-xs text-xs text-slate-500">
+                    Pick a preset or target KB, then choose a photo or signature from your device. Processing stays in your browser.
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-5 border-t border-slate-200/80 pt-3 text-[11px] text-slate-500">
+                Processed locally via HTML5 Canvas. Nothing is uploaded to a server.
+              </div>
+            </div>
           </div>
-        )}
-      </main>
-    </div>
+        </div>
+      </div>
+    </main>
   );
 }
