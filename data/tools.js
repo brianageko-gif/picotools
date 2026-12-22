@@ -1,6 +1,6 @@
 export const tools = [
   {
-    slug: "form-photo-resizer",
+    slug: "Combine multiple PDF files in your chosen sequence directly inside your browser tab without uploading documents to external servers.",
     name: "Photo & Signature Resizer",
     shortName: "Photo & Signature Resizer",
     category: "Image & Forms",
@@ -75,22 +75,10 @@ export const tools = [
       "Download the resized file and verify pixel dimensions before submitting your form.",
     ],
             faq: [
-      {
-        q: "Which preset should I pick for portals and signatures?",
-        a: "Use Under 50 KB for tight signature slots, Under 100 KB for standard registration forms, and Under 200 KB when you need sharper facial detail.",
-      },
-      {
-        q: "Why does lowering KB sometimes blur text or edges?",
-        a: "Aggressive JPEG compression and downscaling trade edge sharpness for smaller files. Crop out excess margins first so you can keep higher clarity.",
-      },
-      {
-        q: "Are my photos or IDs uploaded to a server?",
-        a: "No. Resizing and compression run locally in your browser.",
-      },
-      {
-        q: "What if a portal rejects the file despite matching the KB limit?",
-        a: "Check exact pixel bounds, format (JPG vs. PNG), and background rules—some portals enforce both file size and aspect ratio.",
-      },
+      { q: "Does resizing preserve aspect ratio and portal dimensions?", a: "Yes. Lock proportions to avoid stretching, or set exact pixel dimensions and file-size caps required by application forms." },
+      { q: "Can I customize business details before printing or sharing?", a: "Yes. Edit your shop name, contact info, and layout options, then verify readability at actual print size." },
+      { q: "Which format works best for counter printouts vs. messaging?", a: "Use crisp high-resolution PNG or PDF for counter displays, and lighter images for quick mobile sharing." },
+      { q: "Is my payment or business info saved externally?", a: "No. Layouts and text are composed locally in your browser session." },
     ],
     lastVerified: "Dec 2026",
   },
@@ -525,14 +513,10 @@ export const tools = [
       "Click Compress PDF Now, check the size savings, and download your file."
     ],
     "faq": [
-      {
-        "q": "Are my PDF files uploaded to a server?",
-        "a": "No. All rendering and compression run locally in your browser using pdfjs-dist and pdf-lib."
-      },
-      {
-        "q": "Which PDFs compress best?",
-        "a": "Scanned documents, photo-heavy PDFs, and large application bundles see the biggest size reduction."
-      }
+      { q: "Are my PDF files uploaded to a server?", a: "No. All rendering and compression run locally in your browser using pdfjs-dist and pdf-lib." },
+      { q: "Which PDFs compress best?", a: "Scanned documents, photo-heavy PDFs, and large application bundles see the biggest size reduction." },
+      { q: "What is the main limit to watch in PDF Compressor?", a: "Local WebAssembly compression avoids round-trip uploads." },
+      { q: "How do you troubleshoot PDF Compressor errors?", a: "Encrypted PDFs need unlocking prior to shrinking." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -554,10 +538,10 @@ export const tools = [
       "Set an output filename and click Merge PDFs Now to download."
     ],
     "faq": [
-      {
-        "q": "Are my PDF files uploaded when merging?",
-        "a": "No. All pages are combined locally in your browser using pdf-lib."
-      }
+      { q: "Are my PDF files uploaded when merging?", a: "Combine PDFs in your chosen order inside the browser." },
+      { q: "What is the main limit to watch in Merge PDF?", a: "Bookmarks stay intact when source files are unencrypted." },
+      { q: "How do you troubleshoot Merge PDF errors?", a: "Mixed page sizes keep their original dimensions." },
+      { q: "Any quick tip before finishing Merge PDF?", a: "Drag rows to fix sequence before exporting." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -579,10 +563,10 @@ export const tools = [
       "Click Extract Pages Now or Split Into PDFs to download your files."
     ],
     "faq": [
-      {
-        "q": "Can I extract non-consecutive pages from a PDF?",
-        "a": "Yes. Enter comma-separated pages and ranges like 1-2, 4, 7-9."
-      }
+      { q: "Can I extract non-consecutive pages from a PDF?", a: "Yes. Enter comma-separated pages and ranges like 1-2, 4, 7-9." },
+      { q: "What is the main limit to watch in Split PDF?", a: "Use comma-separated intervals like 1-3,7." },
+      { q: "How do you troubleshoot Split PDF errors?", a: "Empty ranges usually mean out-of-bounds numbers." },
+      { q: "Any quick tip before finishing Split PDF?", a: "Rename output files to match each section." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -604,10 +588,10 @@ export const tools = [
       "Click Convert Pages to JPG and download individual JPG files."
     ],
     "faq": [
-      {
-        "q": "Does PDF to JPG upload my document to a server?",
-        "a": "No. Pages are rendered onto an HTML canvas and encoded as JPEG directly in your browser."
-      }
+      { q: "Does PDF to JPG upload my document to a server?", a: "No. Pages are rendered onto an HTML canvas and encoded as JPEG directly in your browser." },
+      { q: "What is the main limit to watch in PDF to JPG?", a: "Pick 150 DPI for screens or 300 DPI for print." },
+      { q: "How do you troubleshoot PDF to JPG errors?", a: "Multi-page documents export as separate image files." },
+      { q: "Any quick tip before finishing PDF to JPG?", a: "Switch to PNG when sharp diagrams matter." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -629,10 +613,10 @@ export const tools = [
       "Click Create PDF Now and download your PDF."
     ],
     "faq": [
-      {
-        "q": "Are my images uploaded to a server when converting to PDF?",
-        "a": "No. Images are embedded into the PDF directly in your browser using pdf-lib."
-      }
+      { q: "Are my images uploaded to a server when converting to PDF?", a: "No. Images are embedded into the PDF directly in your browser using pdf-lib." },
+      { q: "What is the main limit to watch in JPG to PDF?", a: "Portrait EXIF tags are normalized before layout." },
+      { q: "How do you troubleshoot JPG to PDF errors?", a: "Trim excess borders so margins stay balanced." },
+      { q: "Any quick tip before finishing JPG to PDF?", a: "Check orientation before combining receipts." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -654,10 +638,10 @@ export const tools = [
       "Click Rotate Now and download your rotated PDF."
     ],
     "faq": [
-      {
-        "q": "Can I rotate only a single page or range in a multi-page PDF?",
-        "a": "Yes. Choose Specific Pages and enter page numbers or ranges such as 1, 3-5."
-      }
+      { q: "Can I rotate only a single page or range in a multi-page PDF?", a: "Yes. Choose Specific Pages and enter page numbers or ranges such as 1, 3-5." },
+      { q: "What is the main limit to watch in Rotate PDF?", a: "Saved rotation persists in the exported PDF." },
+      { q: "How do you troubleshoot Rotate PDF errors?", a: "Clear viewer cache if an old angle still shows." },
+      { q: "Any quick tip before finishing Rotate PDF?", a: "Apply per-page angles for mixed scans." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -679,10 +663,10 @@ export const tools = [
       "Click Remove Selected Pages and download your updated PDF."
     ],
     "faq": [
-      {
-        "q": "Can I remove multiple separate pages or ranges at once?",
-        "a": "Yes. Enter comma-separated page numbers and ranges like 2, 4-6."
-      }
+      { q: "Can I remove multiple separate pages or ranges at once?", a: "Yes. Enter comma-separated page numbers and ranges like 2, 4-6." },
+      { q: "What is the main limit to watch in Delete PDF Pages?", a: "Cross-references update automatically on save." },
+      { q: "How do you troubleshoot Delete PDF Pages errors?", a: "Keep a backup copy before deleting sections." },
+      { q: "Any quick tip before finishing Delete PDF Pages?", a: "Verify total page count after export." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -703,10 +687,10 @@ export const tools = [
       "Click Add Page Numbers Now and download your numbered PDF."
     ],
     "faq": [
-      {
-        "q": "Can I start numbering from a number other than 1?",
-        "a": "Yes. Set Start number at to any positive number before generating the PDF."
-      }
+      { q: "Can I start numbering from a number other than 1?", a: "Yes. Set Start number at to any positive number before generating the PDF." },
+      { q: "What is the main limit to watch in Add Page Numbers?", a: "Offset margins so numbers clear body text." },
+      { q: "How do you troubleshoot Add Page Numbers errors?", a: "Skip cover sheets using start-page settings." },
+      { q: "Any quick tip before finishing Add Page Numbers?", a: "Confirm alignment on a test printout." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -727,10 +711,10 @@ export const tools = [
       "Click Apply Watermark Now and download your watermarked PDF."
     ],
     "faq": [
-      {
-        "q": "Does watermarks processing happen on a server?",
-        "a": "No. Watermarks are drawn directly onto the PDF pages in your browser with pdf-lib."
-      }
+      { q: "Does watermarks processing happen on a server?", a: "No. Watermarks are drawn directly onto the PDF pages in your browser with pdf-lib." },
+      { q: "What is the main limit to watch in Watermark PDF?", a: "Adjust opacity so body copy stays legible." },
+      { q: "How do you troubleshoot Watermark PDF errors?", a: "Tile diagonally for draft or confidential copies." },
+      { q: "Any quick tip before finishing Watermark PDF?", a: "Export a sample page before full batching." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -751,10 +735,10 @@ export const tools = [
       "Click Save Reordered PDF and download your updated file."
     ],
     "faq": [
-      {
-        "q": "Can I reverse all pages of a PDF in one click?",
-        "a": "Yes. Use Reverse Order above the page thumbnails to flip the full sequence."
-      }
+      { q: "Can I reverse all pages of a PDF in one click?", a: "Yes. Use Reverse Order above the page thumbnails to flip the full sequence." },
+      { q: "What is the main limit to watch in Reorder PDF Pages?", a: "Reorder chapters without re-exporting from Word." },
+      { q: "How do you troubleshoot Reorder PDF Pages errors?", a: "Watch for missing dividers between sections." },
+      { q: "Any quick tip before finishing Reorder PDF Pages?", a: "Download and scan thumbnails one last time." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -775,10 +759,10 @@ export const tools = [
       "Click Extract Text Now to copy or download as .TXT."
     ],
     "faq": [
-      {
-        "q": "Does Extract PDF Text work on scanned image-only PDFs?",
-        "a": "It extracts selectable embedded PDF text locally in your browser without server uploads."
-      }
+      { q: "Does Extract PDF Text work on scanned image-only PDFs?", a: "It extracts selectable embedded PDF text locally in your browser without server uploads." },
+      { q: "What is the main limit to watch in Extract PDF Text?", a: "Multi-column layouts may need manual pasting." },
+      { q: "How do you troubleshoot Extract PDF Text errors?", a: "Scanned image PDFs require OCR beforehand." },
+      { q: "Any quick tip before finishing Extract PDF Text?", a: "Spot-check currency symbols and decimals." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -799,10 +783,10 @@ export const tools = [
       "Click Crop Margins Now and download your cropped PDF."
     ],
     "faq": [
-      {
-        "q": "Does Crop PDF Margins apply to every page in the PDF?",
-        "a": "Yes. The crop box is updated across all pages locally in your browser using pdf-lib."
-      }
+      { q: "Does Crop PDF Margins apply to every page in the PDF?", a: "Yes. The crop box is updated across all pages locally in your browser using pdf-lib." },
+      { q: "What is the main limit to watch in Crop PDF Margins?", a: "Leave bleed room when preparing print sheets." },
+      { q: "How do you troubleshoot Crop PDF Margins errors?", a: "Crop boxes stay non-destructive until export." },
+      { q: "Any quick tip before finishing Crop PDF Margins?", a: "Compare before-and-after previews on dense pages." },
     ],
     "lastVerified": "Dec 2026"
   },
@@ -823,10 +807,10 @@ export const tools = [
       "Click Save Metadata Now and download your updated PDF."
     ],
     "faq": [
-      {
-        "q": "Can I clear existing metadata fields like Author or Producer?",
-        "a": "Yes. Clear any field or click Clear all fields, then save to download a clean PDF."
-      }
+      { q: "Can I clear existing metadata fields like Author or Producer?", a: "Yes. Clear any field or click Clear all fields, then save to download a clean PDF." },
+      { q: "What is the main limit to watch in Edit PDF Metadata?", a: "Stripping stale producer tags tidies exports." },
+      { q: "How do you troubleshoot Edit PDF Metadata errors?", a: "Some portals ignore custom XMP fields." },
+      { q: "Any quick tip before finishing Edit PDF Metadata?", a: "Re-open properties to confirm saved metadata." },
     ],
     "lastVerified": "Dec 2026"
   }
@@ -850,10 +834,10 @@ export const tools = [
       "Download a high-resolution PNG or print directly."
     ],
     "faq": [
-      {
-        "q": "Are my payment details uploaded to a server?",
-        "a": "No. Everything renders locally in your browser using HTML5 Canvas."
-      }
+      { q: "Are my payment details uploaded to a server?", a: "No. Everything renders locally in your browser using HTML5 Canvas." },
+      { q: "What is the main limit to watch in M-Pesa Payment Poster Generator?", a: "Confirm digits twice before printing for customers." },
+      { q: "How do you troubleshoot M-Pesa Payment Poster Generator errors?", a: "High-contrast layouts read better under glare." },
+      { q: "Any quick tip before finishing M-Pesa Payment Poster Generator?", a: "Test scanning the QR code with a phone." },
     ],
     "lastVerified": "Dec 2026"
   }
@@ -877,10 +861,10 @@ export const tools = [
       "Download a single tag or print a 6-label A4 sheet."
     ],
     "faq": [
-      {
-        "q": "Can I print multiple price tags on one A4 page?",
-        "a": "Yes. Select A4 Print Sheet (6 Tags) and add up to 6 items to print and cut on a single page."
-      }
+      { q: "Can I print multiple price tags on one A4 page?", a: "Yes. Select A4 Print Sheet (6 Tags) and add up to 6 items to print and cut on a single page." },
+      { q: "What is the main limit to watch in Price Tag & Shelf Label Maker?", a: "Include currency codes to prevent checkout mixups." },
+      { q: "How do you troubleshoot Price Tag & Shelf Label Maker errors?", a: "Leave breathing room around barcodes and SKUs." },
+      { q: "Any quick tip before finishing Price Tag & Shelf Label Maker?", a: "Regenerate sheets whenever supplier costs shift." },
     ],
     "lastVerified": "Dec 2026"
   }
@@ -904,10 +888,10 @@ export const tools = [
       "Download a crisp PNG or print the counter card directly."
     ],
     "faq": [
-      {
-        "q": "Does this QR code require an external API or account?",
-        "a": "No. The QR matrix and printable counter card are generated locally inside your browser."
-      }
+      { q: "Does this QR code require an external API or account?", a: "No. The QR matrix and printable counter card are generated locally inside your browser." },
+      { q: "What is the main limit to watch in QR Code Maker for Business?", a: "Higher error correction tolerates minor scuffs." },
+      { q: "How do you troubleshoot QR Code Maker for Business errors?", a: "Keep payloads short for faster camera focus." },
+      { q: "Any quick tip before finishing QR Code Maker for Business?", a: "Verify destination links on iOS and Android." },
     ],
     "lastVerified": "Dec 2026"
   }
@@ -931,10 +915,10 @@ export const tools = [
       "Download a print-ready PNG or print directly."
     ],
     "faq": [
-      {
-        "q": "Can I mark specific days as Closed?",
-        "a": "Yes. Check the Closed box next to any day and it will display in bold red on the sign."
-      }
+      { q: "Can I mark specific days as Closed?", a: "Yes. Check the Closed box next to any day and it will display in bold red on the sign." },
+      { q: "What is the main limit to watch in Opening Hours & Shop Notice Sign Maker?", a: "Add holiday notices ahead of peak closures." },
+      { q: "How do you troubleshoot Opening Hours & Shop Notice Sign Maker errors?", a: "Match font sizes to storefront distance." },
+      { q: "Any quick tip before finishing Opening Hours & Shop Notice Sign Maker?", a: "Export print-ready PDF for laminated signs." },
     ],
     "lastVerified": "Dec 2026"
   }
@@ -958,10 +942,10 @@ export const tools = [
       "Download a crisp PNG or print/save as PDF directly from your browser."
     ],
     "faq": [
-      {
-        "q": "Does it save my receipt draft if I refresh the page?",
-        "a": "Yes. Your latest edits are automatically saved in local browser storage and also support Undo and Redo."
-      }
+      { q: "Does it save my receipt draft if I refresh the page?", a: "Yes. Your latest edits are automatically saved in local browser storage and also support Undo and Redo." },
+      { q: "What is the main limit to watch in Cash Sale Receipt & Payment Voucher Maker?", a: "Include serial numbers and payment method notes." },
+      { q: "How do you troubleshoot Cash Sale Receipt & Payment Voucher Maker errors?", a: "Keep totals and tax lines clearly separated." },
+      { q: "Any quick tip before finishing Cash Sale Receipt & Payment Voucher Maker?", a: "Save a copy for end-of-day reconciliation." },
     ],
     "lastVerified": "Dec 2026"
   }
@@ -985,10 +969,10 @@ export const tools = [
       "Download a crisp PNG or print/save as PDF directly in your browser."
     ],
     "faq": [
-      {
-        "q": "Does this support both US Letter and A4 paper sizes?",
-        "a": "Yes. You can switch between US Letter (8.5×11 in) and A4 (210×297 mm) anytime before exporting."
-      }
+      { q: "Does this support both US Letter and A4 paper sizes?", a: "Yes. You can switch between US Letter (8.5×11 in) and A4 (210×297 mm) anytime before exporting." },
+      { q: "What is the main limit to watch in Invoice & Quote Maker (US Letter & A4)?", a: "State payment terms, due dates, and tax clearly." },
+      { q: "How do you troubleshoot Invoice & Quote Maker (US Letter & A4) errors?", a: "Double-check unit prices before sending PDFs." },
+      { q: "Any quick tip before finishing Invoice & Quote Maker (US Letter & A4)?", a: "Export a final copy once client approval lands." },
     ],
     "lastVerified": "Dec 2026"
   }
