@@ -119,21 +119,29 @@ export const tools = [
       pillActive: "bg-indigo-600 text-white border-indigo-600",
       pillIdle: "bg-white text-slate-700 border-slate-300 hover:border-indigo-400",
     },
-    steps: [
-      "Paste or type raw JSON into the input box.",
-      "Click Format (2-space or 4-space) or Minify to transform and validate it immediately.",
-      "Copy the clean output with one click—no data leaves your browser."
-],
-    faq: [
+        steps: [
+      "Paste or load raw JSON into the editor, then choose pretty-print indentation or minify mode.",
+      "Inspect any syntax error line hints—such as trailing commas, unquoted keys, or mismatched braces—and fix the payload.",
+      "Copy the formatted output or validate schema structure before pasting into APIs or config files.",
+    ],
+        faq: [
       {
-        q: "Is my JSON data sent to an external API?",
-        a: "No. Parsing, formatting, and validation run completely client-side in your browser.",
+        q: "Why does valid-looking JavaScript object literal fail JSON formatting?",
+        a: "Strict JSON requires double quotes around keys and strings, no trailing commas, and no comments or unquoted functions.",
       },
       {
-        q: "What happens if my JSON has a syntax error?",
-        a: "This tool highlights that the input is invalid JSON so you can fix missing commas, quotes, or brackets before copying.",
-      }
-],
+        q: "When should I minify instead of pretty-printing?",
+        a: "Minify when embedding payloads in query strings, logs, or compact fixtures; pretty-print when diffing responses or debugging nested objects.",
+      },
+      {
+        q: "Does formatting preserve large integer precision?",
+        a: "Very large 64-bit IDs can lose precision if parsed into standard IEEE-754 numbers, so verify IDs in raw text when working with database snowflakes.",
+      },
+      {
+        q: "Are API payloads or tokens sent to a server?",
+        a: "No. Parsing and formatting run locally in your browser.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
@@ -162,25 +170,29 @@ export const tools = [
       pillActive: "bg-indigo-600 text-white border-indigo-600",
       pillIdle: "bg-white text-slate-700 border-slate-300 hover:border-indigo-400",
     },
-    steps: [
-      "Paste or type your draft, essay, caption, or article into the text box.",
-      "Check live word, character, sentence, paragraph, reading/speaking time, and length benchmark bars.",
-      "Clean extra spaces, switch letter casing, or copy your text—everything stays in your browser."
-],
-    faq: [
+        steps: [
+      "Paste or type your draft into the text area to track words, characters, sentences, and paragraphs in real time.",
+      "Compare the live count against your target limit—such as meta descriptions, essays, captions, or application prompts.",
+      "Use reading-time estimates to pace scripts or articles before publishing.",
+    ],
+        faq: [
       {
-        q: "Is the text I paste uploaded or saved on a server?",
-        a: "No. Every count, benchmark check, case conversion, and word-frequency calculation runs locally in your browser.",
+        q: "Why do word counts sometimes differ slightly between editors?",
+        a: "Tools vary on how they treat hyphenated compounds, em-dashes, contractions, numbers, and Markdown syntax.",
       },
       {
-        q: "How are reading and speaking times calculated?",
-        a: "Reading time is estimated at ~200 words per minute and speaking time at ~130 words per minute, with a 1-minute minimum whenever text is present.",
+        q: "What is the difference between character count with and without spaces?",
+        a: "Forms and SMS/ad slots often count spaces toward the cap, whereas academic or translation billing sometimes measures characters excluding whitespace.",
       },
       {
-        q: "Why do character counts differ with and without spaces?",
-        a: "Some forms, captions, and SEO fields count spaces toward the limit while others only count non-whitespace characters—both are shown clearly.",
-      }
-],
+        q: "How is reading time estimated?",
+        a: "It divides total words by a typical adult reading speed (around 200–225 words per minute); technical copy usually takes longer.",
+      },
+      {
+        q: "Is my draft stored or uploaded?",
+        a: "No. Counting runs locally in your browser tab.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
@@ -209,25 +221,12 @@ export const tools = [
       pillActive: "bg-indigo-600 text-white border-indigo-600",
       pillIdle: "bg-white text-slate-700 border-slate-300 hover:border-indigo-400",
     },
-    steps: [
-      "Choose Base64 (UTF-8) or URL Component, then select Encode or Decode.",
-      "Paste your text or string (or click Load Sample to test right away) and inspect character and byte counts.",
-      "Swap direction, copy the result, or download a .txt file—everything runs locally in your browser."
-],
-    faq: [
-      {
-        q: "Does Base64 handle non-English or emoji characters safely?",
-        a: "Yes. It converts strings through UTF-8 bytes so accented letters, symbols, and emojis encode and decode cleanly without throwing Latin-1 errors.",
-      },
-      {
-        q: "What is the difference between URL Component encoding and full URLs?",
-        a: "URL Component encoding escapes special characters like &, =, ?, /, and spaces so individual query parameter values or path segments are safe inside a URL.",
-      },
-      {
-        q: "Are my tokens, URLs, or payloads sent to a backend?",
-        a: "No. All encoding and decoding happen locally inside your browser.",
-      }
-],
+        steps: [
+      "Select Encode or Decode and choose URL encoding or Base64/Base64URL depending on where the string will travel.",
+      "Enter your text, token, or query parameter and verify special characters convert without truncation.",
+      "Copy the encoded output or inspect the decoded UTF-8 string.",
+    ],
+    [object Object],[object Object],[object Object],[object Object]
     lastVerified: "Dec 2026",
   },
   {
@@ -255,21 +254,29 @@ export const tools = [
       pillActive: "bg-indigo-600 text-white border-indigo-600",
       pillIdle: "bg-white text-slate-700 border-slate-300 hover:border-indigo-400",
     },
-    steps: [
-      "Select a calculation mode: X% of Y, X is what % of Y, or % Change from A to B.",
-      "Enter your numbers or tap a quick percentage preset, and toggle 2 or 4 decimal places as needed.",
-      "View the primary answer plus add/subtract or difference breakdowns, and copy with one click."
-],
-    faq: [
+        steps: [
+      "Pick the calculation mode you need: percentage of a value, percentage change/difference, or reverse base calculation.",
+      "Enter the known numbers and units, making sure both values share the same baseline.",
+      "Review the resulting delta or ratio and copy it for spreadsheets, invoices, or reports.",
+    ],
+        faq: [
       {
-        q: "How does percentage change get calculated?",
-        a: "It takes the difference between the ending and starting values (B − A), divides by the absolute starting value (|A|), and multiplies by 100.",
+        q: "Why isn't a 20% drop followed by a 20% gain back to the original number?",
+        a: "Percentage changes are relative to the current base: 100 minus 20% is 80, and 80 plus 20% is 96.",
       },
       {
-        q: "Can I use it for discounts or adding tax/tips?",
-        a: "Yes. In the X% of Y mode, it automatically shows both the subtracted total (for discounts) and added total (for tax, markup, or tips).",
-      }
-],
+        q: "How is percentage change different from percentage difference?",
+        a: "Percentage change measures movement from an old value to a new value; percentage difference compares two values symmetrically using their average.",
+      },
+      {
+        q: "How should I handle discounts and tax-inclusive totals?",
+        a: "Apply discounts to the pre-tax subtotal first unless a specific jurisdiction or contract defines tax on gross list price.",
+      },
+      {
+        q: "Are my figures saved anywhere?",
+        a: "No. Calculations run client-side in your browser.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
@@ -296,21 +303,29 @@ export const tools = [
       pillActive: "bg-indigo-600 text-white border-indigo-600",
       pillIdle: "bg-white text-slate-700 border-slate-300 hover:border-indigo-400",
     },
-    steps: [
-      "Pick a quick preset or adjust length (6–64) and character groups (uppercase, lowercase, numbers, symbols).",
-      "Toggle look-alike character exclusion or batch size (1, 5, or 10) as needed.",
-      "Copy any password with one click, copy the full batch, or download a .txt file."
-],
-    faq: [
+        steps: [
+      "Set the desired length and toggle character classes (uppercase, lowercase, digits, symbols) to match the target service rules.",
+      "Generate a fresh candidate and check that it avoids ambiguous characters if you need to transcribe it manually.",
+      "Copy it directly into your password manager and clear clipboard history if needed.",
+    ],
+        faq: [
       {
-        q: "Are generated passwords saved or sent to a server?",
-        a: "No. Passwords are created locally in your browser using cryptographic randomness and are never transmitted or stored.",
+        q: "Why does length matter more than clever substitutions?",
+        a: "Entropy grows exponentially with length; a longer random string resists brute-force guessing far better than replacing 'e' with '3'.",
       },
       {
-        q: "What does avoiding look-alike characters do?",
-        a: "It removes characters like 0, O, 1, l, and I that are easy to misread when typing a password or Wi-Fi key manually.",
-      }
-],
+        q: "Should I disable symbols for legacy portals?",
+        a: "Only when a form explicitly rejects punctuation—otherwise keep a broad set and store the credential in a password manager.",
+      },
+      {
+        q: "Are generated passwords logged or transmitted?",
+        a: "No. Generation uses browser randomness locally and is never sent over the network.",
+      },
+      {
+        q: "How often should I rotate unique passwords?",
+        a: "Prioritize immediate rotation after a breach or shared-access change rather than forcing frequent low-value resets that encourage reuse.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
@@ -338,21 +353,12 @@ export const tools = [
       pillActive: "bg-indigo-600 text-white border-indigo-600",
       pillIdle: "bg-white text-slate-700 border-slate-300 hover:border-indigo-400",
     },
-    steps: [
-      "Pick a measurement category (Length, Weight, Temperature, Volume, Area, or Data Storage).",
-      "Enter a number, choose your From and To units, or tap a quick real-world preset.",
-      "Copy the primary answer or any row from the full multi-unit comparison table."
-],
-    faq: [
-      {
-        q: "Are cooking volume units based on US standard measurements?",
-        a: "Yes. Cups, tablespoons, teaspoons, fluid ounces, pints, and gallons use standard US customary volume definitions alongside metric milliliters and liters.",
-      },
-      {
-        q: "Does this converter work offline or without sending data?",
-        a: "Yes. Every conversion runs locally inside your browser with zero server calls.",
-      }
-],
+        steps: [
+      "Choose the measurement category (length, weight, volume, temperature, speed, or data units).",
+      "Enter the source value and select the input and target units to see the converted figure immediately.",
+      "Double-check rounding precision before using the value in engineering, shipping, or recipes.",
+    ],
+    [object Object],[object Object],[object Object],[object Object]
     lastVerified: "Dec 2026",
   },
   {
