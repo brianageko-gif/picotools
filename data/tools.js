@@ -226,7 +226,24 @@ export const tools = [
       "Enter your text, token, or query parameter and verify special characters convert without truncation.",
       "Copy the encoded output or inspect the decoded UTF-8 string.",
     ],
-    [object Object],[object Object],[object Object],[object Object]
+        faq: [
+      {
+        q: "What is the difference between standard Base64 and Base64URL?",
+        a: "Base64URL replaces + and / with - and _ (and often omits = padding) so payloads stay safe inside URLs and filenames without double-encoding.",
+      },
+      {
+        q: "When should I use percent-encoding instead of Base64?",
+        a: "Use URL percent-encoding for query parameters and form values; use Base64 when wrapping binary data or opaque text blobs.",
+      },
+      {
+        q: "Why does decoding fail on non-ASCII or truncated strings?",
+        a: "Missing padding, line breaks inside pasted blocks, or non-UTF-8 byte sequences can trigger decode errors.",
+      },
+      {
+        q: "Does encoding happen on a remote server?",
+        a: "No. All encoding and decoding happens locally in your browser.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
@@ -358,7 +375,24 @@ export const tools = [
       "Enter the source value and select the input and target units to see the converted figure immediately.",
       "Double-check rounding precision before using the value in engineering, shipping, or recipes.",
     ],
-    [object Object],[object Object],[object Object],[object Object]
+        faq: [
+      {
+        q: "Why do storage conversions sometimes differ between KB/MB and KiB/MiB?",
+        a: "Decimal SI units use powers of 1,000 (common in networking and drive specs), while binary IEC units use 1,024 (common in RAM and OS reporting).",
+      },
+      {
+        q: "Can I convert temperature deltas the same way as temperatures?",
+        a: "No. Converting 20 °C to °F uses an offset, whereas a temperature difference of 20 °C equals a 36 °F change.",
+      },
+      {
+        q: "Are imperial and metric conversions exact?",
+        a: "Many are exact by definition (such as 1 inch = 25.4 mm), while repeating decimals are rounded for display.",
+      },
+      {
+        q: "Does the converter work offline after loading?",
+        a: "Yes. Unit math runs locally in your browser without server round-trips.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
