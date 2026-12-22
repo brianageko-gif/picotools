@@ -1,6 +1,6 @@
 export const tools = [
   {
-    slug: "Combine multiple PDF files in your chosen sequence directly inside your browser tab without uploading documents to external servers.",
+    slug: "merge-pdf",
     name: "Photo & Signature Resizer",
     shortName: "Photo & Signature Resizer",
     category: "Image & Forms",
