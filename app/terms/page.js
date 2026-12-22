@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata = {
-  title: "Terms of Use — Pickotools",
+  title: "Terms of Use",
   description:
     "Terms of use, disclaimers, and acceptable use rules for Pickotools browser utilities.",
 };

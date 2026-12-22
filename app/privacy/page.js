@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata = {
-  title: "Privacy Policy — Pickotools",
+  title: "Privacy Policy",
   description:
     "How Pickotools handles local browser processing, cookies, analytics, and advertising disclosures.",
 };
