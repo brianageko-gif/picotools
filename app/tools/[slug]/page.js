@@ -79,7 +79,7 @@ export async function generateMetadata({ params }) {
   }
   const cleanSlug = tool.slug.trim();
   return {
-    title: `${tool.name} — Pickotools`,
+    title: tool.name,
     description: tool.summary,
     alternates: {
       canonical: `/tools/${cleanSlug}`,
