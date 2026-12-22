@@ -69,21 +69,29 @@ export const tools = [
         lastVerified: "Dec 2026",
       }
 ],
-    steps: [
-      "Pick a preset (such as Under 100 KB or 35×45 mm Passport) or set your own target KB and pixel size.",
-      "Choose a photo or signature from your device. Everything runs locally in your browser.",
-      "Check the output file size and pixel dimensions, then download your file."
-],
-    faq: [
+            steps: [
+      "Upload your application photo or scanned signature, then pick a target preset (50 KB, 100 KB, or 200 KB) or custom dimensions.",
+      "Adjust aspect framing and JPEG quality until the preview stays legible under your portal's upload cap.",
+      "Download the resized file and verify pixel dimensions before submitting your form.",
+    ],
+            faq: [
       {
-        q: "Are my photos or signatures uploaded to a server?",
-        a: "No. All resizing and compression happen locally inside your browser with HTML5 Canvas.",
+        q: "Which preset should I pick for portals and signatures?",
+        a: "Use Under 50 KB for tight signature slots, Under 100 KB for standard registration forms, and Under 200 KB when you need sharper facial detail.",
       },
       {
-        q: "Why does the tool reduce pixel dimensions on huge phone photos?",
-        a: "If lowering JPEG quality alone cannot bring a large camera image under your target KB, the engine scales down pixel dimensions so you still get a file under the limit.",
-      }
-],
+        q: "Why does lowering KB sometimes blur text or edges?",
+        a: "Aggressive JPEG compression and downscaling trade edge sharpness for smaller files. Crop out excess margins first so you can keep higher clarity.",
+      },
+      {
+        q: "Are my photos or IDs uploaded to a server?",
+        a: "No. Resizing and compression run locally in your browser.",
+      },
+      {
+        q: "What if a portal rejects the file despite matching the KB limit?",
+        a: "Check exact pixel bounds, format (JPG vs. PNG), and background rules—some portals enforce both file size and aspect ratio.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
@@ -363,15 +371,23 @@ export const tools = [
       "take home pay kenya",
       "gross to net kenya"
 ],
-    steps: [
-      "Choose Gross to Net, or Net to Gross if you know the take-home pay you want.",
-      "Enter the monthly amount and any other deductions such as SACCO or loan repayments.",
-      "Read the full breakdown of NSSF, SHIF, Housing Levy and PAYE, then copy the summary."
-],
-    faq: [
+        steps: [
+      "Choose Gross to Net, or Net to Gross if you already have a target take-home amount.",
+      "Enter gross monthly pay, then add recurring deductions such as SACCO contributions, pension top-ups, or loan repayments.",
+      "Check NSSF, SHIF, Affordable Housing Levy, and PAYE after personal relief, then copy the breakdown for payslip checks.",
+    ],
+        faq: [
       {
         q: "Which deductions are included?",
         a: "NSSF at 6% of pay up to KES 108,000, SHIF at 2.75% with a KES 300 minimum, the 1.5% Affordable Housing Levy, and PAYE with KES 2,400 monthly personal relief.",
+      },
+      {
+        q: "How does Net to Gross differ from Gross to Net?",
+        a: "Gross to Net subtracts statutory deductions and PAYE from your salary. Net to Gross solves backward for the gross figure needed to hit your target deposit, which is useful when negotiating offers.",
+      },
+      {
+        q: "Are non-cash benefits or bonuses handled the same way?",
+        a: "One-off bonuses, overtime, and taxable benefits can shift your marginal bracket or relief timing, so treat them separately from base salary.",
       },
       {
         q: "Is this the official KRA figure?",
@@ -380,8 +396,8 @@ export const tools = [
       {
         q: "Do my numbers leave my device?",
         a: "No. The calculation runs in your browser and nothing is uploaded.",
-      }
-],
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
@@ -389,20 +405,32 @@ export const tools = [
     name: "UK Take-Home Pay Calculator 2026/27",
     shortName: "UK Pay Calc",
     category: "Salary & Tax",
-    hideFromStore: true,
     summary:
       "Work out your UK take-home pay after income tax, National Insurance and student loan repayments for 2026/27, or find the salary needed for a target net pay.",
     keywords: ["uk take home pay calculator", "uk salary calculator", "uk income tax calculator", "national insurance calculator", "student loan repayment calculator uk", "gross to net uk", "net to gross uk"],
-    steps: [
-      "Choose the United Kingdom, then Gross to Net or Net to Gross.",
-      "Enter your salary, pick a student loan plan if you have one, and add any other deductions.",
-      "Read the breakdown of income tax, National Insurance and loan repayments, then copy the summary."
-],
-    faq: [
-      { q: "Which rates does it use?", a: "The 2026/27 tax year: a 12,570 personal allowance, 20% / 40% / 45% income tax bands, and Class 1 employee National Insurance of 8% and 2%." },
-      { q: "Does it work for Scotland?", a: "No. Scotland has different income tax bands, which are not included. Results are for England, Wales and Northern Ireland." },
-      { q: "Does it include my pension?", a: "No. Pension contributions, tax codes and benefits in kind are not included, so treat the result as an estimate." }
-],
+        steps: [
+      "Select Gross to Net or Net to Gross depending on whether you know your annual salary or target take-home pay.",
+      "Enter your income and optional adjustments such as student loan plan or pension contribution percentage.",
+      "Review the breakdown of Income Tax, National Insurance, and net pay across annual, monthly, and weekly views.",
+    ],
+        faq: [
+      {
+        q: "What deductions are included for 2026/27?",
+        a: "Standard UK Income Tax bands (with Personal Allowance where applicable), Class 1 National Insurance, and optional student loan repayments.",
+      },
+      {
+        q: "Does this cover Scottish income tax rates?",
+        a: "No. The default calculation uses England, Wales, and Northern Ireland bands; Scottish residents have different thresholds and rates.",
+      },
+      {
+        q: "How do pension contributions affect take-home pay?",
+        a: "Salary sacrifice or relief-at-source pension contributions reduce your taxable pay, which lowers the income tax you pay compared with gross-only estimates.",
+      },
+      {
+        q: "Is my salary data sent to a server?",
+        a: "No. All calculations run locally in your browser.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
@@ -410,20 +438,32 @@ export const tools = [
     name: "Australia Take-Home Pay Calculator 2026-27",
     shortName: "AU Pay Calc",
     category: "Salary & Tax",
-    hideFromStore: true,
     summary:
       "Work out your Australian take-home pay after income tax and the Medicare levy for 2026-27, or find the salary needed for a target net pay.",
     keywords: ["australia take home pay calculator", "australian tax calculator", "australia salary calculator", "medicare levy calculator", "gross to net australia", "net to gross australia", "income tax calculator australia 2026-27"],
-    steps: [
-      "Choose Australia, then Gross to Net or Net to Gross.",
-      "Enter your salary and any other deductions, and tick the standard work deduction if you want it included.",
-      "Read the breakdown of income tax and the Medicare levy, then copy the summary."
-],
-    faq: [
-      { q: "Which rates does it use?", a: "2026-27 resident rates: nothing up to 18,200, then 15%, 30%, 37% and 45% bands, plus the 2% Medicare levy and the low income tax offset." },
-      { q: "Is superannuation included?", a: "No. Employer super is paid on top of your salary, so it is not deducted from your take-home pay here." },
-      { q: "What is left out?", a: "The Medicare levy surcharge, HELP repayments and other offsets are not included, so treat the result as an estimate." }
-],
+        steps: [
+      "Choose Gross to Net or Net to Gross and enter your salary along with the pay frequency (annual, monthly, fortnightly, or weekly).",
+      "Toggle applicable options such as Medicare levy considerations or private health cover if relevant to your estimate.",
+      "Inspect the breakdown of income tax, Medicare levy, and final take-home pay, then copy the summary for budgeting.",
+    ],
+        faq: [
+      {
+        q: "Which tax year rates does this calculator use?",
+        a: "It uses published Australian resident income tax thresholds and the standard Medicare levy rate for 2026-27.",
+      },
+      {
+        q: "Does it include superannuation or HECS-HELP repayments?",
+        a: "Superannuation is typically paid on top of base salary unless you have a total-package contract. Confirm HECS-HELP/STSL repayments with your payroll team or the ATO.",
+      },
+      {
+        q: "Is this an official ATO calculation?",
+        a: "No. It is an educational estimate for planning and offer comparison; individual offsets, rebates, and residency rules can change your final figure.",
+      },
+      {
+        q: "Are my income figures uploaded anywhere?",
+        a: "No. Everything is calculated strictly inside your browser.",
+      },
+    ],
     lastVerified: "Dec 2026",
   },
   {
