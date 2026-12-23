@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://picotools-ana.pages.dev"),
   verification: { google: "FJ21SswN3qmbLPnAuQCjqzoj-8K5vLGoEU9M5bCekS4" },
   title: {
     default: "Pickotools — Fast Browser Utilities & Tools Store",
