@@ -1,88 +1,5 @@
 export const tools = [
   {
-    slug: "merge-pdf",
-    name: "Photo & Signature Resizer",
-    shortName: "Photo & Signature Resizer",
-    category: "Image & Forms",
-    summary:
-      "Resize and compress application photos and signatures to a target KB limit, pixel size, and format right in your browser.",
-    keywords: [
-      "compress image",
-      "resize photo",
-      "photo size",
-      "signature size",
-      "passport photo",
-      "kb reducer",
-      "compress to 50kb",
-      "compress to 100kb",
-      "compress to 200kb",
-      "form photo"
-],
-    theme: {
-      pageBg: "bg-slate-50 text-slate-900",
-      cardBg: "bg-white border-slate-200",
-      badgeClass: "bg-indigo-600 text-white",
-      accentText: "text-indigo-700",
-      primaryBtn: "bg-indigo-600 hover:bg-indigo-500 text-white",
-      pillActive: "bg-indigo-600 text-white border-indigo-600",
-      pillIdle: "bg-white text-slate-700 border-slate-300 hover:border-indigo-400",
-    },
-    presets: [
-      {
-        id: "under-50kb",
-        label: "Under 50 KB (JPG)",
-        targetKB: 50,
-        maxWidth: 800,
-        maxHeight: 800,
-        format: "image/jpeg",
-        note: "Fits strict signature or small portal photo caps.",
-        lastVerified: "Dec 2026",
-      },
-      {
-        id: "under-100kb",
-        label: "Under 100 KB (JPG)",
-        targetKB: 100,
-        maxWidth: 1200,
-        maxHeight: 1200,
-        format: "image/jpeg",
-        note: "Common cap for online application and registration portals.",
-        lastVerified: "Dec 2026",
-      },
-      {
-        id: "under-200kb",
-        label: "Under 200 KB (JPG)",
-        targetKB: 200,
-        maxWidth: 1600,
-        maxHeight: 1600,
-        format: "image/jpeg",
-        note: "Keeps crisp detail while staying under 200 KB.",
-        lastVerified: "Dec 2026",
-      },
-      {
-        id: "passport-35x45-100kb",
-        label: "35×45 mm Passport (~100 KB)",
-        targetKB: 100,
-        width: 413,
-        height: 531,
-        format: "image/jpeg",
-        note: "35×45 mm at 300 DPI is 413×531 px; verify your form's exact pixel or ratio rules before uploading.",
-        lastVerified: "Dec 2026",
-      }
-],
-            steps: [
-      "Upload your application photo or scanned signature, then pick a target preset (50 KB, 100 KB, or 200 KB) or custom dimensions.",
-      "Adjust aspect framing and JPEG quality until the preview stays legible under your portal's upload cap.",
-      "Download the resized file and verify pixel dimensions before submitting your form.",
-    ],
-            faq: [
-      { q: "Does resizing preserve aspect ratio and portal dimensions?", a: "Yes. Lock proportions to avoid stretching, or set exact pixel dimensions and file-size caps required by application forms." },
-      { q: "Can I customize business details before printing or sharing?", a: "Yes. Edit your shop name, contact info, and layout options, then verify readability at actual print size." },
-      { q: "Which format works best for counter printouts vs. messaging?", a: "Use crisp high-resolution PNG or PDF for counter displays, and lighter images for quick mobile sharing." },
-      { q: "Is my payment or business info saved externally?", a: "No. Layouts and text are composed locally in your browser session." },
-    ],
-    lastVerified: "Dec 2026",
-  },
-  {
     slug: "json-formatter",
     name: "JSON Formatter",
     shortName: "JSON Formatter",
@@ -973,6 +890,32 @@ export const tools = [
       { q: "What is the main limit to watch in Invoice & Quote Maker (US Letter & A4)?", a: "State payment terms, due dates, and tax clearly." },
       { q: "How do you troubleshoot Invoice & Quote Maker (US Letter & A4) errors?", a: "Double-check unit prices before sending PDFs." },
       { q: "Any quick tip before finishing Invoice & Quote Maker (US Letter & A4)?", a: "Export a final copy once client approval lands." },
+    ],
+    "lastVerified": "Dec 2026"
+  },
+  {
+    "slug": "form-photo-resizer",
+    "name": "Photo & Signature Resizer",
+    "shortName": "Photo Resizer",
+    "category": "Image & Forms",
+    "summary": "Resize and compress photos and signatures in your browser to meet portal dimensions and KB limits without uploading files.",
+    "keywords": [
+      "photo resizer",
+      "signature resizer",
+      "passport photo size",
+      "image kb compressor",
+      "form photo tool"
+    ],
+    "steps": [
+      "Upload or select your photo or signature image locally in the browser.",
+      "Choose a target dimension preset or enter custom width, height, and file-size limits.",
+      "Download the resized image once the preview and KB readout match your requirements."
+    ],
+    "faq": [
+      { "q": "Are my photos or signatures uploaded to a server?", "a": "No. All resizing and compression run locally in your browser." },
+      { "q": "What is the main limit to watch in Photo & Signature Resizer?", "a": "Check exact aspect ratios and KB caps for your target portal." },
+      { "q": "How do you troubleshoot Photo & Signature Resizer errors?", "a": "Lower quality slightly or crop to the required ratio before exporting." },
+      { "q": "Any quick tip before finishing Photo & Signature Resizer?", "a": "Verify dimensions in the downloaded file properties before submitting." }
     ],
     "lastVerified": "Dec 2026"
   }

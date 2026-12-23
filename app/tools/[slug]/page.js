@@ -95,6 +95,7 @@ export default async function ToolPage({ params }) {
   const { slug } = await params;
   const tool = tools.find((item) => item.slug === slug);
   const ToolComponent = tool ? COMPONENT_MAP[tool.slug] : null;
+  const HAS_OWN_H1 = new Set(["json-formatter","word-counter","url-base64-encoder","percentage-calculator","password-generator","unit-converter","kenya-paye-calculator","uk-take-home-pay-calculator","australia-take-home-pay-calculator","pdf-compressor","form-photo-resizer"]);
 
   if (!tool || !ToolComponent) {
     notFound();
@@ -119,6 +120,11 @@ export default async function ToolPage({ params }) {
         </div>
       </div>
 
+      {!HAS_OWN_H1.has(tool.slug) && (
+        <div className="mx-auto max-w-5xl px-4 pt-6">
+          <h1 className="text-2xl font-bold text-slate-950">{tool.name}</h1>
+        </div>
+      )}
       <ToolComponent tool={tool} />
 
       <section className="border-t border-slate-200 bg-white px-4 py-10 text-slate-800">
@@ -137,7 +143,7 @@ export default async function ToolPage({ params }) {
           {(tool.faq || []).length > 0 && (
             <div>
               <h2 className="mb-3 text-lg font-bold text-slate-950">
-                Common Questions
+                Frequently Asked Questions (FAQ)
               </h2>
               <div className="space-y-3">
                 {tool.faq.map((item, idx) => (
