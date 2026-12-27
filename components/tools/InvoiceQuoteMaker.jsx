@@ -766,6 +766,15 @@ export default function InvoiceQuoteMaker() {
           </div>
         </div>
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Invoice & Quote Maker Notes & Edge Cases</h2>
+        <p>Draft itemized estimates and client invoices with clear tax, subtotal, and payment-term lines.</p>
+        <p className="text-slate-600">Caveat: Separate non-binding quotes from final invoices and state validity dates so pricing disputes are rare.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>What should appear on a quote vs. invoice?</strong> Quotes need expiration dates; invoices need due dates, tax IDs, and remittance details.</p>
+          <p><strong>How do I handle partial deposits?</strong> Show total, deposit received, and balance due as distinct summary rows.</p>
+        </div>
+      </section>
     </div>
   );
 }

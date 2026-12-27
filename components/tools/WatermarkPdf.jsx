@@ -685,6 +685,15 @@ export default function WatermarkPdf() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Watermark PDF Notes & Edge Cases</h2>
+        <p>Stamp DRAFT, CONFIDENTIAL, or sample labels across pages before external review.</p>
+        <p className="text-slate-600">Caveat: Watermarks deter casual reuse, not determined copying—flatten or restrict permissions only when appropriate.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>How do I keep text readable under a stamp?</strong> Lower opacity and angle diagonal text across whitespace rather than dark headers.</p>
+          <p><strong>Should I watermark every page?</strong> Use diagonal stamps on review drafts; final approved exports usually omit them.</p>
+        </div>
+      </section>
     </div>
   );
 }

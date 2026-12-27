@@ -807,6 +807,15 @@ export default function PdfCompressor({
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">PDF Compressor Notes & Edge Cases</h2>
+        <p>Reduce attachment sizes for email limits and portals by tuning raster resampling and stream cleanup.</p>
+        <p className="text-slate-600">Caveat: Aggressive image compression can blur fine text or diagrams; compare a preview before deleting the source PDF.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Why did a scanned PDF shrink more than a text PDF?</strong> Embedded photos carry most of the bytes, whereas vector text is already compact.</p>
+          <p><strong>Does compression remove digital signatures?</strong> Rewriting PDF streams can invalidate existing signatures, so verify signed files.</p>
+        </div>
+      </section>
     </div>
   );
 }

@@ -804,6 +804,15 @@ export default function ReceiptVoucherMaker() {
           </div>
         </div>
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Receipt & Voucher Maker Notes & Edge Cases</h2>
+        <p>Issue clean cash, petty-cash, and payment-acknowledgment slips for daily counter handoffs.</p>
+        <p className="text-slate-600">Caveat: Include sequential voucher numbers, payment method, and payer/payee signatures for bookkeeping audits.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>What makes a voucher audit-friendly?</strong> Date, reference ID, amount in figures and words, and clear received-by lines.</p>
+          <p><strong>Can I reprint a lost copy?</strong> Keep a ledger log of issued numbers so duplicates are clearly marked.</p>
+        </div>
+      </section>
     </div>
   );
 }
