@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Mail } from "lucide-react";
 
 export const metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Get in touch with Pickotools for support, feedback, bug reports, or privacy inquiries.",

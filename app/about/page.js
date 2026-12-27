@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Cpu, Layers } from "lucide-react";
 
 export const metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "Learn how Pickotools builds fast, local-first browser utilities with clear instructions and direct functional names.",
