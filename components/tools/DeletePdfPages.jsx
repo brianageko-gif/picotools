@@ -448,6 +448,15 @@ export default function DeletePdfPages() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Delete PDF Pages Notes & Edge Cases</h2>
+        <p>Strip blank dividers, cover sheets, or superseded annexes before distribution.</p>
+        <p className="text-slate-600">Caveat: Deleting a page does not automatically redact sensitive text left on adjacent pages.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Is removing a page reversible after export?</strong> Keep your original source file until you confirm the trimmed copy.</p>
+          <p><strong>What happens to form fields on kept pages?</strong> Remaining pages keep their layout; re-verify interactive fields if present.</p>
+        </div>
+      </section>
     </div>
   );
 }

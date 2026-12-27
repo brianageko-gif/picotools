@@ -507,6 +507,15 @@ export default function MergePdf() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Merge PDF Notes & Edge Cases</h2>
+        <p>Combine invoices, schedules, and attachments into a single reviewable PDF.</p>
+        <p className="text-slate-600">Caveat: Merging files with conflicting page sizes or embedded forms can produce inconsistent zoom behavior.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>How do I avoid duplicate title pages?</strong> Remove extra cover sheets from source files before merging.</p>
+          <p><strong>Does merging flatten annotations?</strong> Check the merged output if source files contain comments or stamps.</p>
+        </div>
+      </section>
     </div>
   );
 }

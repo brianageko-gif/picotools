@@ -485,6 +485,15 @@ export default function RotatePdf() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Rotate PDF Notes & Edge Cases</h2>
+        <p>Fix sideways 90° or upside-down 180° scans from flatbed and sheet-fed feeders.</p>
+        <p className="text-slate-600">Caveat: Rotation flags update display orientation; verify printer driver auto-rotate settings on physical output.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Can I rotate only selected pages?</strong> Yes, target specific page numbers instead of rotating the whole file.</p>
+          <p><strong>Does rotation reduce scan sharpness?</strong> No, page rotation does not re-encode embedded raster images.</p>
+        </div>
+      </section>
     </div>
   );
 }

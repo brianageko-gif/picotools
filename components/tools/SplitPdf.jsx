@@ -536,6 +536,15 @@ export default function SplitPdf() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Split PDF Notes & Edge Cases</h2>
+        <p>Extract exact page ranges or single-page slices without altering original vector coordinates.</p>
+        <p className="text-slate-600">Caveat: Encrypted owner-locked files or linearized PDFs with cross-reference streams may require unlocking first.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Can I split odd and even pages separately?</strong> Run two passes using explicit range lists so duplex scan batches stay paired.</p>
+          <p><strong>Does splitting keep embedded fonts?</strong> Yes, font subsets stay intact inside each generated output file.</p>
+        </div>
+      </section>
     </div>
   );
 }

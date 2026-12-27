@@ -435,6 +435,15 @@ export default function ExtractPdfText() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Extract PDF Text Notes & Edge Cases</h2>
+        <p>Pull selectable copy from reports, contracts, or specs for notes and diffs.</p>
+        <p className="text-slate-600">Caveat: Scanned image-only PDFs have no text layer and need OCR before text extraction returns content.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Why are columns out of order?</strong> Multi-column layouts can scramble reading order when copied linearly.</p>
+          <p><strong>Are tables preserved as CSV?</strong> Expect plain text blocks; re-check tabular alignment after pasting.</p>
+        </div>
+      </section>
     </div>
   );
 }

@@ -486,6 +486,15 @@ export default function ReorderPdfPages() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Reorder PDF Pages Notes & Edge Cases</h2>
+        <p>Rearrange multi-chapter decks, proposals, or scanned packets before sharing.</p>
+        <p className="text-slate-600">Caveat: Document outline bookmarks and internal named destinations can shift if sections move across chapters.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Will reordering affect page dimensions?</strong> No, MediaBox and CropBox sizes remain unchanged per page.</p>
+          <p><strong>Should I verify links after moving pages?</strong> Yes, spot-check internal cross-references on rearranged sections.</p>
+        </div>
+      </section>
     </div>
   );
 }

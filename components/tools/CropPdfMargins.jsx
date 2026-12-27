@@ -496,6 +496,15 @@ export default function CropPdfMargins() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Crop PDF Margins Notes & Edge Cases</h2>
+        <p>Trim scanner borders, header bleed, or wide spreadsheet margins for cleaner reading.</p>
+        <p className="text-slate-600">Caveat: Aggressive cropping can clip footnotes or bleed marks if CropBox values exceed content bounds.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Does cropping permanently delete hidden text?</strong> Viewers hide clipped regions, so sanitize confidential PDFs separately.</p>
+          <p><strong>Should I test one page first?</strong> Yes, confirm margin offsets on a sample page before batching.</p>
+        </div>
+      </section>
     </div>
   );
 }

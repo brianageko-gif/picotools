@@ -495,6 +495,15 @@ export default function AddPageNumbers() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Add Page Numbers Notes & Edge Cases</h2>
+        <p>Stamp sequential numbering onto compiled drafts, exhibits, or handouts.</p>
+        <p className="text-slate-600">Caveat: Low-contrast stamps over busy backgrounds or dark footers can lose legibility.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Can I offset starting numbers?</strong> Use an offset when appending numbered sections to a cover or index.</p>
+          <p><strong>Which corner is safest?</strong> Bottom-center or bottom-right usually avoids side binding gutters.</p>
+        </div>
+      </section>
     </div>
   );
 }

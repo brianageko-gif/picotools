@@ -429,6 +429,15 @@ export default function PdfToJpg() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">PDF to JPG Notes & Edge Cases</h2>
+        <p>Convert slides or single pages into images for chat previews, CMS embeds, or social posts.</p>
+        <p className="text-slate-600">Caveat: Text-heavy pages exported as JPEG can look soft compared to vector PDFs; raise DPI for fine print.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>When is JPG better than keeping PDF?</strong> When a portal or messaging app only accepts image attachments.</p>
+          <p><strong>Why do small fonts blur?</strong> Low raster resolution compresses thin strokes; export at higher scale.</p>
+        </div>
+      </section>
     </div>
   );
 }

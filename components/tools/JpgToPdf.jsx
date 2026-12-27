@@ -549,6 +549,15 @@ export default function JpgToPdf() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">JPG to PDF Notes & Edge Cases</h2>
+        <p>Bundle receipts, ID scans, or site photos into one portable submission packet.</p>
+        <p className="text-slate-600">Caveat: Mixing portrait and landscape JPEGs without page-fit rules can clip margins or create uneven borders.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>How should I prep phone photos first?</strong> Crop excess desk background and check orientation before combining.</p>
+          <p><strong>Can I control print sizing?</strong> Match target paper margins so multi-photo handouts print cleanly.</p>
+        </div>
+      </section>
     </div>
   );
 }

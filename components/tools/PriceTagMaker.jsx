@@ -393,6 +393,15 @@ export default function PriceTagMaker() {
             : `Previewing label: ${selectedItem?.name || "Item"}`}
         </p>
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Price Tag Maker Notes & Edge Cases</h2>
+        <p>Generate shelf labels, SKUs, and promo tags for counters, racks, and display bins.</p>
+        <p className="text-slate-600">Caveat: Test print one sheet at 100% scale (no fit-to-page scaling) so label borders align with die-cut stock.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>What details should go on small tags?</strong> Keep item name, currency price, and SKU/barcode concise for legibility.</p>
+          <p><strong>How do I handle currency symbols?</strong> Confirm KES, USD, or custom unit formatting before printing bulk sheets.</p>
+        </div>
+      </section>
     </div>
   );
 }

@@ -464,6 +464,15 @@ export default function EditPdfMetadata() {
           </div>
         )}
       </div>
+      <section data-adsense-notes className="mt-8 rounded-xl border border-slate-200 p-5 space-y-3 text-sm">
+        <h2 className="text-base font-semibold">Edit PDF Metadata Notes & Edge Cases</h2>
+        <p>Update Title, Author, Subject, and Keywords for archival exports and client handoffs.</p>
+        <p className="text-slate-600">Caveat: Some viewers prioritize XMP streams over classic Info dictionary fields, so inspect properties in your target reader.</p>
+        <div className="space-y-2 pt-1">
+          <p><strong>Does metadata editing alter visible text?</strong> No, only document dictionary fields are rewritten.</p>
+          <p><strong>Are creation dates preserved?</strong> Only fields you explicitly edit are changed; untouched entries stay as-is.</p>
+        </div>
+      </section>
     </div>
   );
 }
