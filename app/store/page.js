@@ -112,6 +112,7 @@ export default function StorePage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-purple-700 via-purple-600 to-purple-800 text-slate-900">
+      <h1 className="text-3xl font-bold tracking-tight">Pickotools Store</h1>
       <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         {/* Top row: Back button + Narrow search bar */}
         <header className="flex items-center gap-3">
